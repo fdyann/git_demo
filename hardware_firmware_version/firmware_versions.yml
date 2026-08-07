@@ -1,0 +1,320 @@
+# ============================================================================
+# 整车自动驾驶硬件固件版本清单
+# ----------------------------------------------------------------------------
+# 维护方式：
+#   1. 升级成功后由升级流程自动回写版本与日期（只改对应行，不动注释），也可手动编辑
+#   2. 页面读取：GET /api/v1/device_info 的 firmware_versions 来自本文件
+#   3. 防降级：firmware update 预检用 min_version 做最低版本校验
+#
+# 通用字段：
+#   group           分组：计算单元 / 激光雷达 / 自驾相机 / 组合导航 / 车载路由
+#   id              升级目标标识（网页 System Tab 升级按钮对应）
+#   name            显示名称
+#   sn              硬件序列号（每台实物唯一）
+#   pix_part_number PIX 物料号（BOM 料号）
+#   fw_version      当前固件版本（未知留空，页面显示 --）
+#   sw_version      软件/应用版本（可选）
+#   hw_version      硬件型号（可选）
+#   updated         最近升级日期 YYYY-MM-DD
+#   min_version     允许烧写的最低版本（低于此版本的包预检拒绝）
+#   query           版本自动回读方式：manual / ros_topic / can / doip / http
+#   query_detail    回读细节（话题名 / CAN ID / URL 等）
+#   notes           备注
+#
+# 激光雷达的 components 为主/冗余双固件结构（map）：
+#   main / redundant:
+#     name              固件对应模组名
+#     part_number       模组料号（厂商料号）
+#     firmware_version  固件版本
+#     driver_version    驱动版本
+#     ip_address        该路固件通信 IP
+#     update_method     升级方式（Ethernet / CAN ...）
+#     min_version       允许烧写的最低版本
+#     updated           最近升级日期
+# ============================================================================
+
+vehicle:
+  model: "PIX RoboBus"
+  vin: ""
+
+hardware:
+  # ======================= 计算单元 =======================
+  - id: adcu_orin
+    group: 计算单元
+    name: "优控 ORIN-64 (ADCU)"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "Jetson Orin 64GB"
+    fw_version: ""
+    sw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: "自动驾驶计算单元1"
+
+  - id: ipc
+    group: 计算单元
+    name: "IPC-9650AWP"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "x86 工控机"
+    fw_version: ""
+    sw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: "自动驾驶计算单元2"
+
+  - id: pc
+    group: 计算单元
+    name: "智能座仓 塞恩"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    sw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: "远程监控/通信单元"
+
+  - id: vcu
+    group: 计算单元
+    name: "底盘 VCU"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    sw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: can
+    query_detail: "can0, UDS 0xF187 (7E0/7E8)"
+    notes: ""
+
+  # ======================= 激光雷达 (Robosense x5) =======================
+  # 每个雷达包含 main 固件（可按需增加 redundant），query_detail 按各雷达实际 IP 填写
+  - id: lidar_front_top
+    group: 激光雷达
+    name: "车前顶 Lidar"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "Robosense M1P"
+    query: http
+    query_detail: "http://192.168.1.120/device_data.json"
+    notes: ""
+    components:
+      main:
+        name: "Robosense M1P"
+        part_number: "RSM1-XXXX"
+        firmware_version: "v2.4.1"
+        driver_version: "rslidar_sdk v1.5.0"
+        ip_address: "192.168.1.120"
+        update_method: "Ethernet"
+        min_version: "00000000"
+        updated: ""
+
+  - id: lidar_rear_top
+    group: 激光雷达
+    name: "车后顶 Lidar"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "Robosense M1P"
+    query: http
+    query_detail: "http://192.168.1.121/device_data.json"
+    notes: ""
+    components:
+      main:
+        name: "Robosense M1P"
+        part_number: "RSM1-XXXX"
+        firmware_version: "v2.4.1"
+        driver_version: "rslidar_sdk v1.5.0"
+        ip_address: "192.168.1.121"
+        update_method: "Ethernet"
+        min_version: "00000000"
+        updated: ""
+
+  - id: lidar_rear_center
+    group: 激光雷达
+    name: "车后正 Lidar"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "Robosense E1R"
+    query: http
+    query_detail: "http://192.168.1.124/device_data.json"
+    notes: ""
+    components:
+      main:
+        name: "Robosense E1R"
+        part_number: "RSE1-XXXX"
+        firmware_version: "v2.4.1"
+        driver_version: "rslidar_sdk v1.5.0"
+        ip_address: "192.168.1.124"
+        update_method: "Ethernet"
+        min_version: "00000000"
+        updated: ""
+
+  - id: lidar_left_front
+    group: 激光雷达
+    name: "左前 Lidar"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "Robosense Airy"
+    query: http
+    query_detail: "http://192.168.1.122/device_data.json"
+    notes: ""
+    components:
+      main:
+        name: "Robosense Airy"
+        part_number: "RSA-XXXX"
+        firmware_version: "v2.4.1"
+        driver_version: "rslidar_sdk v1.5.0"
+        ip_address: "192.168.1.122"
+        update_method: "Ethernet"
+        min_version: "00000000"
+        updated: ""
+
+  - id: lidar_right_front
+    group: 激光雷达
+    name: "右前 Lidar"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "Robosense Airy"
+    query: http
+    query_detail: "http://192.168.1.123/device_data.json"
+    notes: ""
+    components:
+      main:
+        name: "Robosense Airy"
+        part_number: "RSA-XXXX"
+        firmware_version: "v2.4.1"
+        driver_version: "rslidar_sdk v1.5.0"
+        ip_address: "192.168.1.123"
+        update_method: "Ethernet"
+        min_version: "00000000"
+        updated: ""
+
+  # ======================= 自驾相机 (x8) =======================
+  - id: cam_front_3mm
+    group: 自驾相机
+    name: "车前 3mm"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_rear_3mm
+    group: 自驾相机
+    name: "车后 3mm"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_front_left_3mm
+    group: 自驾相机
+    name: "前左 3mm"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_front_right_3mm
+    group: 自驾相机
+    name: "前右 3mm"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_rear_left_3mm
+    group: 自驾相机
+    name: "后左 3mm"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_rear_right_3mm
+    group: 自驾相机
+    name: "后右 3mm"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_front_fisheye
+    group: 自驾相机
+    name: "车前鱼眼"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  - id: cam_rear_fisheye
+    group: 自驾相机
+    name: "车后鱼眼"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: ""
+
+  # ======================= 组合导航 =======================
+  - id: gnss
+    group: 组合导航
+    name: "华测 CGI-430"
+    sn: ""
+    pix_part_number: ""
+    hw_version: "CHC CGI-430"
+    fw_version: ""
+    sw_version: ""
+    updated: ""
+    min_version: "00000000"
+    query: manual
+    notes: "GNSS/INS 组合导航"
+
+  # ======================= 车载路由 =======================
+  - id: router
+    group: 车载路由
+    name: "路由器"
+    sn: ""
+    pix_part_number: ""
+    hw_version: ""
+    fw_version: ""
+    sw_version: ""
+    updated: "2026-08-07"
+    min_version: "00000000"
+    query: manual
+    notes: "SV910"
