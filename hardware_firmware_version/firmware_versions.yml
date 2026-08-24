@@ -166,12 +166,12 @@ hardware:
     components:
       main:
         name: "Robosense Airy"
-        part_number: "RSA-XXXX"
-        firmware_version: "10040F12"
-        driver_version: "rslidar_sdk v1.5.0"
+        part_number: ""
+        firmware_version: "1111版本"
+        driver_version: ""
         ip_address: "192.168.4.122"
-        update_method: "Ethernet"
-        min_version: "00000000"
+        update_method: "URL"
+        min_version: "1111版本"
         updated: "2026-08-08"
 
   - id: lidar_right_front
@@ -186,12 +186,12 @@ hardware:
     components:
       main:
         name: "Robosense Airy"
-        part_number: "RSA-XXXX"
-        firmware_version: "v2.4.1"
-        driver_version: "rslidar_sdk v1.5.0"
+        part_number: ""
+        firmware_version: "1111版本"
+        driver_version: ""
         ip_address: "192.168.5.123"
-        update_method: "Ethernet"
-        min_version: "00000000"
+        update_method: "URL"
+        min_version: "1111版本"
         updated: "2026-08-08"
 
   # ======================= 自驾相机 (x8) =======================
@@ -272,10 +272,10 @@ hardware:
     name: "车前鱼眼"
     sn: ""
     pix_part_number: ""
-    hw_version: ""
+    hw_version: "AR0233C_190X_20250123"
     fw_version: ""
-    updated: ""
-    min_version: "00000000"
+    updated: "2026-08-24"
+    min_version: "AR0233C_190X_20250123"
     query: manual
     notes: ""
 
@@ -284,10 +284,10 @@ hardware:
     name: "车后鱼眼"
     sn: ""
     pix_part_number: ""
-    hw_version: ""
+    hw_version: "AR0233C_190X_20250123"
     fw_version: ""
-    updated: ""
-    min_version: "00000000"
+    updated: "2026-08-24"
+    min_version: "AR0233C_190X_20250123"
     query: manual
     notes: ""
 
