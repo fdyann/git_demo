@@ -157,31 +157,31 @@ hardware:
   - id: lidar_left_front
     group: 激光雷达
     name: "左前 Lidar"
-    sn: ""
+    sn: "3009BEAF0529"
     pix_part_number: ""
     hw_version: "Robosense Airy"
     query: http
-    query_detail: "http://192.168.1.122/device_data.json"
+    query_detail: "http://192.168.4.122/device_data.json"
     notes: ""
     components:
       main:
         name: "Robosense Airy"
         part_number: "RSA-XXXX"
-        firmware_version: "v2.4.1"
+        firmware_version: "10040F12"
         driver_version: "rslidar_sdk v1.5.0"
-        ip_address: "192.168.1.122"
+        ip_address: "192.168.4.122"
         update_method: "Ethernet"
         min_version: "00000000"
-        updated: ""
+        updated: "2026-08-08"
 
   - id: lidar_right_front
     group: 激光雷达
     name: "右前 Lidar"
-    sn: ""
+    sn: "3009BEB00214"
     pix_part_number: ""
     hw_version: "Robosense Airy"
     query: http
-    query_detail: "http://192.168.1.123/device_data.json"
+    query_detail: "http://192.168.5.123/device_data.json"
     notes: ""
     components:
       main:
@@ -189,10 +189,10 @@ hardware:
         part_number: "RSA-XXXX"
         firmware_version: "v2.4.1"
         driver_version: "rslidar_sdk v1.5.0"
-        ip_address: "192.168.1.123"
+        ip_address: "192.168.5.123"
         update_method: "Ethernet"
         min_version: "00000000"
-        updated: ""
+        updated: "2026-08-08"
 
   # ======================= 自驾相机 (x8) =======================
   - id: cam_front_3mm
